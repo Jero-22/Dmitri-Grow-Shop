@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenMarket Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+<button class="menu-toggle">☰</button><nav>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="seeds.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<section class="hero">
+<div class="left">
+<div class="glass">
+<span class="badge">🌿 Premium Gardening</span>
+<h1>Growing Your Garden For The Future With <span>GardenGlory</span></h1>
+<p>Transform your outdoor spaces with handpicked gardening products, premium seeds and professional garden solutions.</p>
+
+<div class="buttons">
+<a href="#" class="btn">Shop Now →</a>
+<a href="#" class="btn2">Learn More</a>
+</div>
+
+<div class="stats">
+<div><h2>5K+</h2><p>Customers</p></div>
+<div><h2>250+</h2><p>Products</p></div>
+<div><h2>98%</h2><p>Satisfaction</p></div>
+</div>
+</div>
+</div>
+
+<div class="right">
+<div class="card big"></div>
+<div class="column">
+<div class="card small"></div>
+<div class="card small2"></div>
+</div>
+</div>
+</section>
+
+
+<section class="growing-section">
+  <div class="grow-header">
+    <span>ABOUT US</span>
+    <h2>Growing Green Together</h2>
+    <p>At GreenMarket, we help people cultivate sustainable gardens and greener outdoor spaces with premium products and expert guidance.</p>
+  </div>
+
+  <div class="grow-grid">
+    <div class="grow-card light">
+      <h3>130+</h3>
+      <p>Satisfied Customers</p>
+    </div>
+
+    <div class="grow-card image-card"></div>
+
+    <div class="grow-card dark">
+      <h3>3k+</h3>
+      <p>Vegetable Seeds</p>
+    </div>
+
+    <div class="grow-card light">
+      <h3>20+</h3>
+      <p>Branch Networks</p>
+    </div>
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="services-left">
+    <h2>Services ↗</h2>
+    <p>Transform your outdoor space with our expert gardening and landscaping services.</p>
+  </div>
+  <div class="services-center"></div>
+  <div class="services-right">
+    <div class="service-main">Garden Design & Landscaping</div>
+    <div class="service-item">Garden Maintenance</div>
+    <div class="service-item">Planting Service</div>
+    <div class="service-item">Garden Consultation</div>
+    <div class="service-item">Seasonal Garden Preparation</div>
+  </div>
+</section>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>
+
+</html>

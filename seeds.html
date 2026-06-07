@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seeds | GreenMarket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+
+<button class="menu-toggle">☰</button><nav>
+<a href="index.html">Home</a>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="Seed.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<div class="glass">
+
+<span class="badge">🌱 Premium Seeds</span>
+
+<h1>
+Grow Your
+<span>Dream Garden</span>
+From Seed
+</h1>
+
+<p>
+Explore our carefully selected collection of vegetable, flower, herb and organic seeds for every season.
+</p>
+
+<div class="buttons">
+<a href="#" class="btn">Shop Seeds →</a>
+<a href="#" class="btn2">View Catalog</a>
+</div>
+
+<div class="stats">
+<div>
+<h2>500+</h2>
+<p>Seed Varieties</p>
+</div>
+
+<div>
+<h2>100%</h2>
+<p>Natural Quality</p>
+</div>
+
+<div>
+<h2>25+</h2>
+<p>Years Experience</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="right">
+<div class="card seed-big"></div>
+
+<div class="column">
+<div class="card seed-small"></div>
+<div class="card seed-small2"></div>
+</div>
+</div>
+
+</section>
+
+<section class="seed-section">
+
+<div class="grow-header">
+<span>PREMIUM COLLECTION</span>
+<h2>Our Seed Categories</h2>
+<p>
+Choose from a wide range of premium seeds for gardens, farms and indoor growing.
+</p>
+</div>
+
+<div class="seed-grid">
+
+<div class="seed-card">
+<div class="seed-img vegetable"></div>
+<h3>Vegetable Seeds</h3>
+<p>Tomatoes, carrots, lettuce and more.</p>
+</div>
+
+<div class="seed-card">
+<div class="seed-img flower"></div>
+<h3>Flower Seeds</h3>
+<p>Colorful flowers for beautiful gardens.</p>
+</div>
+
+<div class="seed-card">
+<div class="seed-img herb"></div>
+<h3>Herb Seeds</h3>
+<p>Fresh herbs for cooking and wellness.</p>
+</div>
+
+<div class="seed-card">
+<div class="seed-img organic"></div>
+<h3>Organic Seeds</h3>
+<p>Certified organic and sustainable options.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="services-section">
+
+<div class="services-left">
+<h2>Why Our Seeds?</h2>
+<p>
+High germination rates and trusted quality from expert growers.
+</p>
+</div>
+
+<div class="services-center"></div>
+
+<div class="services-right">
+<div class="service-main">Premium Seed Collection</div>
+<div class="service-item">High Germination Rate</div>
+<div class="service-item">Organic Options</div>
+<div class="service-item">Seasonal Recommendations</div>
+<div class="service-item">Expert Support</div>
+</div>
+
+</section>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact | GreenMarket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+
+</head>
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+
+<button class="menu-toggle">☰</button><nav>
+<a href="index.html">Home</a>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="Seed.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<div class="glass">
+
+<span class="badge">📞 Contact GreenMarket</span>
+
+<h1>
+Let's Grow
+<span>Together</span>
+</h1>
+
+<p>
+Have questions about our products or services? Our team is ready to help you create the perfect garden.
+</p>
+
+<div class="buttons">
+<a href="#contact-form" class="btn">Send Message →</a>
+<a href="#" class="btn2">Call Us</a>
+</div>
+
+<div class="stats">
+<div>
+<h2>24h</h2>
+<p>Response Time</p>
+</div>
+
+<div>
+<h2>7 Days</h2>
+<p>Support</p>
+</div>
+
+<div>
+<h2>100%</h2>
+<p>Customer Care</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="right">
+
+<div class="card contact-big"></div>
+
+<div class="column">
+<div class="card contact-small"></div>
+<div class="card contact-small2"></div>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact-section" id="contact-form">
+
+<div class="grow-header">
+<span>GET IN TOUCH</span>
+<h2>Contact Us</h2>
+<p>
+We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+</p>
+</div>
+
+<div class="contact-container">
+
+<div class="contact-info">
+
+<div class="info-card">
+<h3>📍 Address</h3>
+<p>123 Green Street, Garden City</p>
+</div>
+
+<div class="info-card">
+<h3>📞 Phone</h3>
+<p>+54 11 1234 5678</p>
+</div>
+
+<div class="info-card">
+<h3>✉️ Email</h3>
+<p>info@greenmarket.com</p>
+</div>
+
+<div class="info-card">
+<h3>🕒 Working Hours</h3>
+<p>Monday - Saturday<br>08:00 - 18:00</p>
+</div>
+
+</div>
+
+<form class="contact-form">
+
+<div class="input-group">
+<input type="text" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<input type="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<input type="text" placeholder="Subject">
+</div>
+
+<div class="input-group">
+<textarea rows="6" placeholder="Your Message"></textarea>
+</div>
+
+<button type="submit" class="submit-btn">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>

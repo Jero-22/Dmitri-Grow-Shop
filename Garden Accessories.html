@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Accessories | GreenMarket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+
+</head>
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+
+<button class="menu-toggle">☰</button><nav>
+<a href="index.html">Home</a>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="seeds.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="left">
+
+<div class="glass">
+
+<span class="badge">🌿 Premium Collection</span>
+
+<h1>
+Premium
+<span>Garden Accessories</span>
+For Every Garden
+</h1>
+
+<p>
+Discover high-quality tools, decorative pots, irrigation systems and stylish accessories designed to elevate your gardening experience.
+</p>
+
+<div class="buttons">
+<a href="#" class="btn">Shop Collection →</a>
+<a href="#" class="btn2">Explore More</a>
+</div>
+
+<div class="stats">
+<div>
+<h2>150+</h2>
+<p>Accessories</p>
+</div>
+
+<div>
+<h2>50+</h2>
+<p>Brands</p>
+</div>
+
+<div>
+<h2>99%</h2>
+<p>Quality Guarantee</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="right">
+
+<div class="card big"></div>
+
+<div class="column">
+<div class="card small"></div>
+<div class="card small2"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ACCESSORIES -->
+
+<section class="garden-accessories">
+
+<div class="grow-header">
+<span>PREMIUM COLLECTION</span>
+<h2>Garden Accessories</h2>
+<p>
+Discover premium tools and accessories designed to enhance your gardening experience.
+</p>
+</div>
+
+<div class="accessories-grid">
+
+<div class="accessory-card">
+<div class="accessory-img tool"></div>
+<h3>Garden Tools</h3>
+<p>Professional tools for every gardening task.</p>
+</div>
+
+<div class="accessory-card">
+<div class="accessory-img pots"></div>
+<h3>Decorative Pots</h3>
+<p>Elegant pots for indoor and outdoor plants.</p>
+</div>
+
+<div class="accessory-card">
+<div class="accessory-img watering"></div>
+<h3>Watering Systems</h3>
+<p>Smart irrigation solutions for healthy plants.</p>
+</div>
+
+<div class="accessory-card">
+<div class="accessory-img decor"></div>
+<h3>Garden Decor</h3>
+<p>Beautiful decorative accessories for your garden.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services-section">
+
+<div class="services-left">
+<h2>Why Choose Us</h2>
+<p>
+Premium quality gardening products selected by professionals.
+</p>
+</div>
+
+<div class="services-center"></div>
+
+<div class="services-right">
+<div class="service-main">Premium Garden Collection</div>
+<div class="service-item">Fast Delivery</div>
+<div class="service-item">Expert Advice</div>
+<div class="service-item">Quality Guarantee</div>
+<div class="service-item">Customer Support</div>
+</div>
+
+</section>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>

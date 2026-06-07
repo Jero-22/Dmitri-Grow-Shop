@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | GreenMarket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+
+<button class="menu-toggle">☰</button><nav>
+<a href="index.html">Home</a>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="Seed.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<div class="glass">
+
+<span class="badge">🌿 Professional Services</span>
+
+<h1>
+Expert
+<span>Garden Services</span>
+For Every Space
+</h1>
+
+<p>
+From landscaping and garden design to maintenance and seasonal care, we help transform your outdoor spaces into beautiful and sustainable environments.
+</p>
+
+<div class="buttons">
+<a href="#" class="btn">Book Service →</a>
+<a href="#" class="btn2">Learn More</a>
+</div>
+
+<div class="stats">
+<div>
+<h2>500+</h2>
+<p>Projects Completed</p>
+</div>
+
+<div>
+<h2>20+</h2>
+<p>Expert Gardeners</p>
+</div>
+
+<div>
+<h2>98%</h2>
+<p>Client Satisfaction</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="right">
+<div class="card service-big"></div>
+
+<div class="column">
+<div class="card service-small"></div>
+<div class="card service-small2"></div>
+</div>
+</div>
+
+</section>
+
+<section class="services-page">
+
+<div class="grow-header">
+<span>OUR SERVICES</span>
+<h2>What We Offer</h2>
+<p>
+Comprehensive gardening and landscaping services tailored to your needs.
+</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-image landscaping"></div>
+<h3>Garden Design</h3>
+<p>Create stunning outdoor spaces with professional landscape planning.</p>
+</div>
+
+<div class="service-card">
+<div class="service-image maintenance"></div>
+<h3>Garden Maintenance</h3>
+<p>Keep your garden healthy, clean and beautiful year-round.</p>
+</div>
+
+<div class="service-card">
+<div class="service-image irrigation"></div>
+<h3>Irrigation Systems</h3>
+<p>Efficient watering solutions for every type of garden.</p>
+</div>
+
+<div class="service-card">
+<div class="service-image consultation"></div>
+<h3>Garden Consultation</h3>
+<p>Professional advice to help your plants thrive.</p>
+</div>
+
+<div class="service-card">
+<div class="service-image seasonal"></div>
+<h3>Seasonal Care</h3>
+<p>Prepare your garden for every season with expert support.</p>
+</div>
+
+<div class="service-card">
+<div class="service-image planting"></div>
+<h3>Planting Services</h3>
+<p>Professional planting and installation of flowers, shrubs and trees.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>

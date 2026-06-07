@@ -1,0 +1,765 @@
+/* ==========================================================================
+   1. VARIABLES DE SISTEMA & CONFIGURACIÓN BASE (Estética Minimalista / Premium)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    /* Paleta Cromática Orgánica de Alto Contraste */
+    --clr-neutral-100: #0a140d;   /* Negro profundo con matiz verde */
+    --clr-brand-500: #23512f;     /* Verde corporativo serio */
+    --clr-brand-400: #387647;     /* Verde secundario de realce */
+    --clr-accent: #8ac926;        /* Verde brote eléctrico (Elementos de Acción) */
+    --clr-surface-100: #f4f7f4;   /* Fondo general ultra-limpio */
+    --clr-surface-pure: #ffffff;  /* Blanco puro para tarjetas */
+    --clr-text-main: #1e2620;     /* Texto principal legible */
+    --clr-text-muted: #556358;    /* Texto secundario suavizado */
+    
+    /* Configuración de Animaciones e Interacciones */
+    --timing-fluid: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --shadow-premium-sm: 0 4px 20px rgba(10, 20, 13, 0.02);
+    --shadow-premium-md: 0 12px 35px rgba(10, 20, 13, 0.05);
+    --shadow-premium-lg: 0 30px 60px rgba(10, 20, 13, 0.08);
+}
+
+body {
+    background-color: var(--clr-surface-100);
+    color: var(--clr-text-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. HEADER / COMPONENTE NAVEGACIÓN (Efecto Flotante Glassmorphism)
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1400px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 18px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: var(--shadow-premium-md);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--clr-neutral-100);
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.logo span {
+    color: var(--clr-brand-400);
+    font-weight: 500;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--clr-text-main);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.1px;
+    position: relative;
+    transition: var(--timing-fluid);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--clr-brand-400);
+    transition: var(--timing-fluid);
+}
+
+nav a:hover {
+    color: var(--clr-brand-400);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 22px;
+    font-size: 16px;
+    color: var(--clr-text-main);
+    opacity: 0.8;
+    transition: var(--timing-fluid);
+}
+
+.actions:hover {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   3. ARQUITECTURA BENTO GRID (Hero Layout Principal)
+   ========================================================================== */
+.hero {
+    display: flex;
+    min-height: 100vh;
+    padding: 140px 40px 40px;
+    gap: 24px;
+}
+
+/* Contenedor Destacado Izquierdo */
+.left {
+    flex: 1.7;
+    background: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1400') center/cover;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: var(--shadow-premium-md);
+}
+
+.left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 24, 13, 0.2) 0%, rgba(10, 24, 13, 0.85) 80%);
+    z-index: 1;
+}
+
+.glass {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    padding: 60px;
+    width: 100%;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+h1 span {
+    color: var(--clr-accent);
+}
+
+.glass p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+/* Sistema de Botones Modernos */
+.buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.btn, .btn2 {
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--timing-fluid);
+}
+
+.btn {
+    background-color: var(--clr-accent);
+    color: var(--clr-neutral-100);
+}
+
+.btn:hover {
+    background-color: #9be02e;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(138, 201, 38, 0.35);
+}
+
+.btn2 {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn2:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-3px);
+}
+
+/* Estructura de Métricas Integradas */
+.stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 35px;
+}
+
+.stats div {
+    flex: 1;
+}
+
+.stats h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.stats p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+}
+
+/* Grid Lateral Derecho */
+.right {
+    flex: 1;
+    display: flex;
+    gap: 18px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+}
+
+.card {
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium-sm);
+    transition: var(--timing-fluid);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-premium-lg);
+}
+
+/* Distribución de Imágenes de Stock Premium en Tarjetas */
+.big { flex: 1.4; background: url('https://images.unsplash.com/photo-1530741929037-f719866eea3b?q=80&w=600') center/cover; }
+.small { flex: 1; background: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=600') center/cover; }
+.small2 { flex: 1; background: url('https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=600') center/cover; }
+
+/* Enlaces Visuales para Subpáginas */
+.seed-big { flex: 1.4; background: url('https://images.unsplash.com/photo-1532326236354-9460049ae98b?q=80&w=600') center/cover; }
+.seed-small { flex: 1; background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600') center/cover; }
+.seed-small2 { flex: 1; background: url('https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=600') center/cover; }
+
+.soil-big { flex: 1.4; background: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=600') center/cover; }
+.soil-small { flex: 1; background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=600') center/cover; }
+.soil-small2 { flex: 1; background: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=600') center/cover; }
+
+.service-big { flex: 1.4; background: url('https://images.unsplash.com/photo-1558905617-15456d498bba?q=80&w=600') center/cover; }
+.service-small { flex: 1; background: url('https://images.unsplash.com/photo-1584473457406-6240486418e9?q=80&w=600') center/cover; }
+.service-small2 { flex: 1; background: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=600') center/cover; }
+
+.contact-big { flex: 1.4; background: url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=600') center/cover; }
+.contact-small { flex: 1; background: url('https://images.unsplash.com/photo-1545239351-ef35f43d514b?q=80&w=600') center/cover; }
+.contact-small2 { flex: 1; background: url('https://images.unsplash.com/photo-1516257984-b1b4d707412e?q=80&w=600') center/cover; }
+
+/* ==========================================================================
+   4. ENCABEZADOS DE SECCIONES GENERALES
+   ========================================================================== */
+.grow-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.grow-header span {
+    font-size: 11px;
+    color: var(--clr-brand-400);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.grow-header h2 {
+    font-size: 36px;
+    color: var(--clr-neutral-100);
+    margin: 12px 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.grow-header p {
+    color: var(--clr-text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. SECCIÓN: GROWING / INFOGRAFÍA NUMÉRICA
+   ========================================================================== */
+.growing-section {
+    padding: 100px 40px;
+    background-color: var(--clr-surface-pure);
+}
+
+.grow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.grow-card {
+    border-radius: 20px;
+    padding: 40px 35px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--timing-fluid);
+}
+
+.grow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-premium-md);
+}
+
+.grow-card.light {
+    background-color: var(--clr-surface-100);
+    color: var(--clr-text-main);
+}
+
+.grow-card.dark {
+    background-color: var(--clr-brand-500);
+    color: #ffffff;
+}
+
+.grow-card h3 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.grow-card.light h3 { color: var(--clr-brand-500); }
+.grow-card.dark h3 { color: var(--clr-accent); }
+
+.grow-card p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.grow-card.light p { color: var(--clr-text-muted); }
+.grow-card.dark p { color: rgba(255, 255, 255, 0.8); }
+
+.image-card {
+    background: url('https://images.unsplash.com/photo-1530741929037-f719866eea3b?q=80&w=600') center/cover;
+}
+
+/* ==========================================================================
+   6. VISTAS DE PRODUCTO / SECCIONES INTERNAS REUTILIZABLES (E-Commerce Look)
+   ========================================================================== */
+.garden-accessories, .seed-section, .soil-section, .services-page {
+    padding: 100px 40px;
+    background-color: var(--clr-surface-pure);
+}
+
+.accessories-grid, .seed-grid, .soil-grid, .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.accessory-card, .seed-card, .soil-card, .service-card {
+    background-color: var(--clr-surface-100);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: left; /* Alineación más elegante e institucional */
+    transition: var(--timing-fluid);
+    border: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.accessory-card:hover, .seed-card:hover, .soil-card:hover, .service-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--clr-surface-pure);
+    border-color: rgba(56, 118, 71, 0.15);
+    box-shadow: var(--shadow-premium-lg);
+}
+
+/* Contenedor Adaptativo de Imágenes para Tarjetas */
+.accessory-img, .seed-img, .soil-img, .service-image {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Inyección de Recursos de Imagen de Alta Calidad por Defecto */
+.tool { background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=500'); }
+.pots { background-image: url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=500'); }
+.watering { background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=500'); }
+.decor { background-image: url('https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=500'); }
+
+.vegetable { background-image: url('https://images.unsplash.com/photo-1566385101042-1a0104b7c925?q=80&w=500'); }
+.flower { background-image: url('https://images.unsplash.com/photo-1516257984-b1b4d707412e?q=80&w=500'); }
+.herb { background-image: url('https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?q=80&w=500'); }
+.organic { background-image: url('https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=500'); }
+
+.potting { background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=500'); }
+.organic-fertilizer { background-image: url('https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=500'); }
+.compost { background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=500'); }
+.nutrients { background-image: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=500'); }
+
+.landscaping { background-image: url('https://images.unsplash.com/photo-1558905617-15456d498bba?q=80&w=500'); }
+.maintenance { background-image: url('https://images.unsplash.com/photo-1584473457406-6240486418e9?q=80&w=500'); }
+.irrigation { background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=500'); }
+.consultation { background-image: url('https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=500'); }
+.seasonal { background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=500'); }
+.planting { background-image: url('https://images.unsplash.com/photo-1532326236354-9460049ae98b?q=80&w=500'); }
+
+.accessory-card h3, .seed-card h3, .soil-card h3, .service-card h3 {
+    font-size: 18px;
+    color: var(--clr-neutral-100);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.accessory-card p, .seed-card p, .soil-card p, .service-card p {
+    font-size: 13.5px;
+    color: var(--clr-text-muted);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   7. SECCIÓN CORPORATIVA: BENEFICIOS / SERVICIOS ASOCIADOS
+   ========================================================================== */
+.services-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 35px;
+    padding: 100px 40px;
+    background-color: var(--clr-surface-100);
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.services-left h2 {
+    font-size: 38px;
+    color: var(--clr-neutral-100);
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.services-left p {
+    color: var(--clr-text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.services-center {
+    height: 440px;
+    border-radius: 32px;
+    background: url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=800') center/cover;
+    box-shadow: var(--shadow-premium-md);
+}
+
+.services-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.service-main {
+    background-color: var(--clr-brand-500);
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(35, 81, 47, 0.2);
+}
+
+.service-item {
+    background-color: var(--clr-surface-pure);
+    padding: 18px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--clr-text-main);
+    box-shadow: var(--shadow-premium-sm);
+    transition: var(--timing-fluid);
+    border-left: 4px solid transparent;
+}
+
+.service-item:hover {
+    border-left-color: var(--clr-brand-400);
+    transform: translateX(8px);
+    background-color: rgba(56, 118, 71, 0.03);
+}
+
+/* ==========================================================================
+   8. SECCIÓN CONTÁCTENOS (Layout Limpio de Negocios)
+   ========================================================================== */
+.contact-section {
+    padding: 100px 40px;
+    background-color: var(--clr-surface-pure);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 45px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card {
+    background-color: var(--clr-surface-100);
+    padding: 26px;
+    border-radius: 18px;
+}
+
+.info-card h3 {
+    font-size: 16px;
+    color: var(--clr-brand-500);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-card p {
+    color: var(--clr-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Componente Formulario de Mensajería */
+.contact-form {
+    background-color: var(--clr-surface-100);
+    padding: 45px;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: var(--clr-surface-pure);
+    font-size: 14px;
+    color: var(--clr-text-main);
+    outline: none;
+    transition: var(--timing-fluid);
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--clr-brand-400);
+    box-shadow: 0 0 0 4px rgba(56, 118, 71, 0.08);
+}
+
+.submit-btn {
+    background-color: var(--clr-neutral-100);
+    color: #ffffff;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--timing-fluid);
+}
+
+.submit-btn:hover {
+    background-color: var(--clr-brand-500);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-premium-md);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN (Adaptabilidad Multidispositivo Líquida)
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .services-section {
+        grid-template-columns: 1fr 1fr;
+    }
+    .services-center {
+        display: none; /* Se remueve la decoración visual intermedia para favorecer el contenido */
+    }
+    .grow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        padding-top: 120px;
+    }
+    h1 { 
+        font-size: 42px; 
+    }
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Desactivación estratégica de elementos no críticos en barra móvil básica */
+    nav, .actions { 
+        display: none; 
+    }
+    header {
+        padding: 14px 28px;
+        width: 94%;
+    }
+    .hero {
+        flex-direction: column;
+    }
+    .left {
+        min-height: 500px;
+    }
+    .glass {
+        padding: 40px 30px;
+    }
+    .right {
+        height: 380px;
+    }
+    .services-section {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+    }
+    .growing-section, .garden-accessories, .seed-section, .soil-section, .services-page, .contact-section {
+        padding: 60px 24px;
+    }
+    .grow-header h2 { 
+        font-size: 28px; 
+    }
+}
+
+@media (max-width: 600px) {
+    .right {
+        flex-direction: column;
+        height: auto;
+    }
+    .card {
+        height: 190px;
+    }
+    .stats {
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 35px;
+    }
+    .buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .btn, .btn2 {
+        text-align: center;
+        width: 100%;
+    }
+    .grow-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-form {
+        padding: 30px 20px;
+    }
+}
+
+/* MENU HAMBURGUESA */
+.menu-toggle{
+display:none;
+font-size:32px;
+background:none;
+border:none;
+cursor:pointer;
+}
+
+@media (max-width: 768px){
+.menu-toggle{
+display:block;
+}
+
+header{
+padding:15px 20px;
+}
+
+nav{
+position:absolute;
+top:100%;
+left:0;
+width:100%;
+background:#ffffff;
+display:none !important;
+flex-direction:column;
+gap:18px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+nav.active{
+display:flex !important;
+}
+
+.actions{
+display:none;
+}
+}

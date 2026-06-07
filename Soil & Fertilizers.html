@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil & Fertilizers | GreenMarket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#23412f">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+
+</head>
+<body>
+
+<header>
+<div class="logo">Green<span>Market</span></div>
+
+<button class="menu-toggle">☰</button><nav>
+<a href="index.html">Home</a>
+<a href="Garden Accessories.html">Garden Accessories</a>
+<a href="Seed.html">Seed</a>
+<a href="Soil & Fertilizers.html">Soil & Fertilizers</a>
+<a href="Services.html">Services</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="actions">🔍 🤍 🛒</div>
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<div class="glass">
+
+<span class="badge">🌱 Premium Soil Collection</span>
+
+<h1>
+Healthy Soil,
+<span>Stronger Plants</span>
+And Better Harvests
+</h1>
+
+<p>
+Explore nutrient-rich soils and premium fertilizers designed to help your plants thrive in every season.
+</p>
+
+<div class="buttons">
+<a href="#" class="btn">Shop Now →</a>
+<a href="#" class="btn2">Learn More</a>
+</div>
+
+<div class="stats">
+<div>
+<h2>300+</h2>
+<p>Products</p>
+</div>
+
+<div>
+<h2>98%</h2>
+<p>Customer Satisfaction</p>
+</div>
+
+<div>
+<h2>15+</h2>
+<p>Years Experience</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="right">
+<div class="card soil-big"></div>
+
+<div class="column">
+<div class="card soil-small"></div>
+<div class="card soil-small2"></div>
+</div>
+</div>
+
+</section>
+
+<section class="soil-section">
+
+<div class="grow-header">
+<span>PREMIUM COLLECTION</span>
+<h2>Soil & Fertilizers</h2>
+<p>
+Premium solutions to improve soil quality, nourish plants and maximize growth.
+</p>
+</div>
+
+<div class="soil-grid">
+
+<div class="soil-card">
+<div class="soil-img potting"></div>
+<h3>Potting Soil</h3>
+<p>Perfect for indoor plants, flowers and decorative gardens.</p>
+</div>
+
+<div class="soil-card">
+<div class="soil-img organic-fertilizer"></div>
+<h3>Organic Fertilizers</h3>
+<p>Natural nutrients for healthier and stronger plants.</p>
+</div>
+
+<div class="soil-card">
+<div class="soil-img compost"></div>
+<h3>Premium Compost</h3>
+<p>Improve soil structure and boost plant growth.</p>
+</div>
+
+<div class="soil-card">
+<div class="soil-img nutrients"></div>
+<h3>Plant Nutrients</h3>
+<p>Essential minerals for maximum productivity.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="services-section">
+
+<div class="services-left">
+<h2>Why Choose Our Products?</h2>
+<p>
+Premium quality soil and fertilizers trusted by gardeners and professionals.
+</p>
+</div>
+
+<div class="services-center"></div>
+
+<div class="services-right">
+<div class="service-main">Premium Soil Solutions</div>
+<div class="service-item">Organic Products</div>
+<div class="service-item">Fast Delivery</div>
+<div class="service-item">Expert Recommendations</div>
+<div class="service-item">Guaranteed Quality</div>
+</div>
+
+</section>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+
+<button id="installPWA" style="display:none;position:fixed;bottom:20px;right:20px;padding:12px 18px;border:none;border-radius:10px;z-index:9999;cursor:pointer;">
+Instalar App
+</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+let deferredPrompt;
+const btn=document.getElementById('installPWA');
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.style.display='block';
+});
+
+btn.addEventListener('click', async ()=>{
+ if(!deferredPrompt) return;
+ deferredPrompt.prompt();
+});
+</script>
+
+<script>
+const toggleNav=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+if(toggleNav && nav){
+toggleNav.addEventListener('click',()=>{
+nav.classList.toggle('active');
+});
+}
+</script>
+</body>
+</html>
